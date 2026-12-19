@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="DJ 26 Madras" />
+  <meta name="theme-color" content="#000000" />
+  <title>DJ 26 Madras · Diamond Jubilee</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-slate: #0e1525;
+      --gold: #e5b84b;
+      --gold-bright: #f6d365;
+      --gold-border: #8c6d24;
+      --emerald: #34d399;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: #000000;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #homeView {
+      min-height: 100%;
+      background: linear-gradient(180deg, #000000 0%, #000000 45%, #0e1525 100%);
+      padding: calc(env(safe-area-inset-top, 12px) + 14px) 20px calc(env(safe-area-inset-bottom, 16px) + 22px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .inner {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .pill-dates {
+      background: rgba(229, 184, 75, 0.15);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .emblem {
+      width: 100%;
+      max-width: 390px;
+      max-height: 300px;
+      object-fit: contain;
+      margin: 14px 0 18px;
+      display: block;
+    }
+    .action-card {
+      width: 100%;
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .action-card:active {
+      transform: scale(0.985);
+      opacity: 0.9;
+    }
+    .card-gold {
+      background: linear-gradient(135deg, #1a2236, #121827);
+      border: 1.5px solid var(--gold);
+    }
+    .card-emerald {
+      margin-top: 14px;
+      background: linear-gradient(135deg, #132524, #101b24);
+      border: 1.5px solid var(--emerald);
+    }
+    .card-title-gold {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+    .card-title-emerald {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .open-pill {
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .open-gold {
+      background: rgba(229, 184, 75, 0.15);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+    }
+    .open-emerald {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--emerald);
+    }
+    .footer-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .ios-tip {
+      margin-top: 14px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #e2e8f0;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ios-tip button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    #portalView {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--bg-slate);
+      flex-direction: column;
+      z-index: 20;
+    }
+    .toolbar {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+      padding-bottom: 8px;
+      padding-left: 10px;
+      padding-right: 10px;
+      background: var(--bg-slate);
+      border-bottom: 1px solid var(--gold-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tb-btn {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .tb-title {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-left: 2px;
+    }
+    .frame-wrap {
+      flex: 1;
+      position: relative;
+      background: #f4f6f9;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #f4f6f9;
+    }
+  </style>
+</head>
+<body>
+  <div id="homeView">
+    <div class="inner">
+      <div class="pill-dates">DIAMOND JUBILEE · 05–08 JAN 2027</div>
+
+      <img class="emblem" src="./emblem_dj.png" alt="26 The Madras Regiment Diamond Jubilee" />
+
+      <button type="button" class="action-card card-gold" onclick="openSection('GUEST LIST', 'https://arulpalani619-cyber.github.io/dj-guest-list/')">
+        <div style="text-align:left;">
+          <div class="card-title-gold">GUEST LIST</div>
+          <div class="card-sub">Offrs · JCOs · ORs · Arrivals &amp; Rooms</div>
+        </div>
+        <span class="open-pill open-gold">OPEN →</span>
+      </button>
+
+      <button type="button" class="action-card card-emerald" onclick="openSection('VEH &amp; GUEST ROOMS', 'https://arulpalani619-cyber.github.io/veh-dtls/')">
+        <div style="text-align:left;">
+          <div class="card-title-emerald">VEH &amp; GUEST ROOMS</div>
+          <div class="card-sub">Vehicles · Rooms · Manpower · Stn Offrs</div>
+        </div>
+        <span class="open-pill open-emerald">OPEN →</span>
+      </button>
+
+      <div class="footer-hint">Tap a card to view live updated Excel data</div>
+
+      <div id="iosTip" class="ios-tip">
+        <span><strong>iPhone Install:</strong> Tap <strong>Share (↑)</strong> then <strong>Add to Home Screen</strong> to add this app icon.</span>
+        <button type="button" onclick="dismissTip()" aria-label="Close">×</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="portalView">
+    <div class="toolbar">
+      <button type="button" class="tb-btn" onclick="goHome()">← Home</button>
+      <div id="portalTitle" class="tb-title">GUEST LIST</div>
+      <button type="button" class="tb-btn" onclick="refreshFrame()">↻ Refresh</button>
+      <a id="extLink" class="tb-btn" href="https://arulpalani619-cyber.github.io/dj-guest-list/" target="_blank" rel="noopener">↗</a>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="portalFrame" title="Live Portal"></iframe>
+    </div>
+  </div>
+
+  <script>
+    let currentUrl = "";
+
+    function openSection(title, url, fromPop) {
+      currentUrl = url;
+      document.getElementById("portalTitle").textContent = title;
+      document.getElementById("extLink").href = url;
+      document.getElementById("homeView").style.display = "none";
+      document.getElementById("portalView").style.display = "flex";
+      document.getElementById("portalFrame").src = url + "?v=" + Date.now();
+      if (!fromPop) {
+        history.pushState({ portal: true, title: title, url: url }, "", "#portal");
+      }
+    }
+
+    function refreshFrame() {
+      if (!currentUrl) return;
+      document.getElementById("portalFrame").src = currentUrl + "?v=" + Date.now();
+    }
+
+    function goHome(fromPop) {
+      document.getElementById("portalView").style.display = "none";
+      document.getElementById("homeView").style.display = "flex";
+      document.getElementById("portalFrame").src = "about:blank";
+      if (!fromPop && location.hash === "#portal") {
+        history.back();
+      }
+    }
+
+    window.addEventListener("popstate", function(e) {
+      if (e.state && e.state.portal) {
+        openSection(e.state.title, e.state.url, true);
+      } else {
+        goHome(true);
+      }
+    });
+
+    function dismissTip() {
+      document.getElementById("iosTip").style.display = "none";
+      try { localStorage.setItem("dj_ios_tip_hidden", "1"); } catch (e) {}
+    }
+
+    (function init() {
+      const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isStandalone = window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches;
+      let hidden = false;
+      try { hidden = localStorage.getItem("dj_ios_tip_hidden") === "1"; } catch (e) {}
+      if (isIos && !isStandalone && !hidden) {
+        document.getElementById("iosTip").style.display = "flex";
+      }
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(function() {});
+      }
+    })();
+  </script>
+</body>
+</html>
